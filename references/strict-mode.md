@@ -105,5 +105,6 @@ Go through this list before you return strict-mode text:
 - [ ] "Check" and "test" are used as nouns only.
 - [ ] Modal verbs are only "can", "must" and "will".
 - [ ] Each thing has one name across the whole text.
+- [ ] No bare "this" or "that". Every pronoun points to one clear noun (S16).
 - [ ] Warnings and cautions come before the step they protect.
 - [ ] Every fact, number and identifier from the source is still there, at the same strength.

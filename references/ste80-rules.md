@@ -4,7 +4,7 @@ More examples for Pass 2 of SKILL.md. Read this file when you rewrite a long tex
 
 These rules paraphrase and simplify ASD-STE100 Issue 9. They are not the official text.
 
-The long-form numbers here (1 to 23) are finer than the S-rules in SKILL.md. They map like this:
+The long-form numbers here (1 to 24) are finer than the S-rules in SKILL.md. They map like this:
 
 | SKILL.md | This file |
 |---|---|
@@ -23,6 +23,7 @@ The long-form numbers here (1 to 23) are finer than the S-rules in SKILL.md. The
 | S13 One topic per paragraph | 18, 19 |
 | S14 Procedure apart, warnings first | 20, 21 |
 | S15 Simple punctuation | 22, 23 |
+| S16 Point back clearly | 24 |
 
 ## A. Sentences
 
@@ -211,7 +212,31 @@ Be careful here. If the source is uncertain, keep the uncertainty. "This might f
 
 **Rule:** Use periods, commas, colons (before lists) and parentheses for short explanations or abbreviations. Avoid em dashes used as sentence glue. Use a period or a colon instead.
 
-## F. What 80% mode relaxes
+## F. References
+
+### 24. Point back clearly
+
+**Rule:** A word that points back must point to one thing the reader can find at once.
+
+- Keep a personal pronoun ("it", "they") for the subject the text is already about, if only one noun fits. Repeating that noun every time reads stiff and slows the reader.
+- Name the thing when the reference crosses a paragraph, when a second noun or more than about five words stand between, or when it sums up several sentences. Use "this" with a noun ("this limit") or the noun again. Do not use a synonym (rule 14).
+- A bare "this" or "that" is fine for the sentence right before, with a simple verb ("This means", "That is why"). Use it once per paragraph at most, and never at the start of a paragraph. Strict mode: never.
+
+Expert English leaves about one sentence-initial "this" in three without a noun (`reference-research.md`). Technical style guides want fewer.
+
+**Before:**
+> The export fails for files over 2 GB. This is caused by the memory limit. This means we need a bigger server.
+
+**After (80%):**
+> The export fails for files over 2 GB because of the memory limit, so we need a bigger server.
+
+**Before:**
+> Run the migration, then restart the worker and clear the cache. This can take ten minutes.
+
+**After:**
+> Run the migration, then restart the worker and clear the cache. The migration can take ten minutes.
+
+## G. What 80% mode relaxes
 
 80% mode keeps the reader benefits and drops the parts that make normal prose sound odd:
 

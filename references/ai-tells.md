@@ -2,7 +2,7 @@
 
 ## A. Staging instead of stating
 
-These are the strongest and most frequent tells. Act on one sighting.
+The tells in this group are the strongest and the most frequent. Act on one sighting.
 
 ### §1. Not X but Y
 

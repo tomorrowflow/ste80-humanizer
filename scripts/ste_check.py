@@ -217,6 +217,16 @@ TELLS_DE = [
 ]
 
 CONNECTIVES_DE = re.compile(r"^(?:Darüber hinaus|Des Weiteren|Zusätzlich|Außerdem|Ausserdem|Ferner|Allerdings|Andererseits)\b")
+# S16: a bare demonstrative that points back ("Das zeigt", "Dies bedeutet", "This means").
+BARE_REF_VERBS_DE = (r"ist|sind|war|waren|hat|haben|hatte|heißt|bedeutet|bedeuten|zeigt|zeigen|führt|führen|"
+                     r"macht|machen|gilt|liegt|wird|werden|kann|können|muss|müssen|sollte|soll|reicht|betrifft|"
+                     r"ergibt|erklärt|spricht|geht|bringt|sorgt|hilft|lässt|stimmt|klappt|funktioniert|passt")
+BARE_REF_DE = re.compile(rf"^(?:Das|Dies|Diese|Dieses)\s+(?:{BARE_REF_VERBS_DE})\b")
+D_PRONOUN_DE = re.compile(rf"^(?:Der|Die)\s+(?:{BARE_REF_VERBS_DE})\b")  # "Die ist zu groß": spoken d-pronoun
+BARE_REF_EN = re.compile(r"^(?:This|That|These|Those)\s+(?:is|was|are|were|means|meant|shows|showed|leads|led|"
+                         r"makes|made|gives|helps|allows|lets|causes|results|happens|will|can|could|would|should|"
+                         r"may|might|must|has|had|does|did|matters|explains|ensures|creates|keeps|reduces|improves|"
+                         r"adds|removes|changes|affects|applies|works)\b")
 PAUSE_DASH_DE = re.compile(r"(?<=[^\s\d])\s–\s(?=[^\d])")
 LONG_COMPOUND_DE = re.compile(r"\b[A-ZÄÖÜ][a-zäöüß]{20,}\b")
 DE_IMPERATIVE_RE = re.compile(r"^(?:(?:Wenn|Falls|Bevor|Nachdem|Sobald)\b[^,]*,\s*)?[A-ZÄÖÜ]\w*en\s+Sie\b")
@@ -348,6 +358,16 @@ def check_general(text: str, strict: bool, lang: str = "en") -> list[Finding]:
             limit, kind = sentence_limit(s, lang, strict)
             if n > limit:
                 f.append(Finding(start, "sentence-length", f"{n} words ({kind} max {limit})", s[:100]))
+        bare, word = (BARE_REF_DE, "'Das' or 'Dies'") if lang == "de" else (BARE_REF_EN, "'This' or 'That'")
+        refs = [s for s in sents if bare.match(s)]
+        if len(refs) >= 2:
+            f.append(Finding(start, "bare-reference", f"{len(refs)} sentences start with a bare {word}: name the thing (S16)", refs[1][:80]))
+        elif sents and bare.match(sents[0]):
+            f.append(Finding(start, "bare-reference", f"paragraph starts with a bare {word}: name the thing (S16)", sents[0][:80]))
+        if lang == "de":
+            for s in sents:
+                if D_PRONOUN_DE.match(s):
+                    f.append(Finding(start, "d-pronoun", "'Der'/'Die' as a pronoun is spoken German: use 'er'/'sie' or the noun in written text (S16)", s[:80]))
         if lang == "de":
             openers = sum(bool(CONNECTIVES_DE.match(s)) for s in sents)
             if openers >= 2:

@@ -90,6 +90,7 @@ All other tells (§2 to §5, §9, §11 to §13, §16, §17, §19, §22 to §24, 
 | 11 | One term per thing. Also one gender-fair form and one order of a Paarform per text. |
 | 12 | Replace the noun-stack rule. At most two genitives in a row ("die Prüfung der Einhaltung der Vorgaben des Datenschutzes" → "prüfen, ob die Datenschutzvorgaben eingehalten werden"). Give a long compound a hyphen for clarity (Datenbank-Verbindungsfehler). Do not split compounds into word groups. |
 | 15 | Semicolons: avoid, as in English. Strict mode: no spoken forms with an apostrophe (gibt's, geht's) and "zum Beispiel" for "z. B.". Never expand im, zum, beim. |
+| 16 | Neuter "das" is the normal German pronoun for the statement right before ("Das heißt, …"). Keep it there, one per paragraph at most. Name the thing when "das" or "dies" opens a paragraph, sums up several sentences or follows a second "Das …" sentence: "Das zeigt, dass …" → "Der Testlauf zeigt, dass …", "Dies führt dazu, dass …" → "Das Speicherlimit führt dazu, dass …". "der" and "die" as pronouns ("Die Datei ist groß. Die lässt sich nicht öffnen.") point to the less prominent noun and sound spoken. In written text, use "er", "sie", "es" or the noun. Keep them in chats and casual mail. |
 
 S3 to S5, S11, S13 and S14 apply as in SKILL.md. Strict mode: "can, must, will" become "können, müssen, werden", but check the negation and the meaning of "werden" every time.
 
@@ -105,6 +106,9 @@ S3 to S5, S11, S13 and S14 apply as in SKILL.md. Strict mode: "can, must, will" 
 > → Das Tool liest CSV-Dateien und hat eine API, mit der Sie die Daten auch automatisch abrufen können.
 
 (The last example drops "schnell" and "sicher" only because the source gives no facts for them. Keep both if the source gives facts.)
+
+> Der Export schlägt bei Dateien über 2 GB fehl. Das liegt am Speicherlimit. Das bedeutet, dass wir einen größeren Server brauchen.
+> → Der Export schlägt bei Dateien über 2 GB wegen des Speicherlimits fehl, daher brauchen wir einen größeren Server.
 
 > Kannst du mir mal kurz die Datei schicken?
 > → Keep as is in a chat or an email.
