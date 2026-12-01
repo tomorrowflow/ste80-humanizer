@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: humanize-german-headings
+expected_outcome: |
+  German slide titles that each state one point as one active Hauptsatz. No title has a Nebensatz with "dass", "ob", "weil" or "wenn", no title is passive, and no title is a Nominalstil label. Each title has about 15 words at most. The titles keep the open outcome of the test: they do not say that Szenario 1 "validiert" or "belegt" the market entry. They keep the 50.000 Euro, the drei Monate, the zwei Regionen, the Vertrieb and the Q2 decision. The label "Nächste Schritte" may stay a label.

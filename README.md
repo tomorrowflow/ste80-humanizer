@@ -93,7 +93,7 @@ Put a voice profile at `~/.claude/voice/<lang>.md` (`de.md`, `en.md`). The skill
 [SKILL.md](SKILL.md) has two numbered lists:
 
 - **§1 to §26:** the AI tells (Pass 1).
-- **S1 to S16:** the STE80 structure rules (Pass 2).
+- **S1 to S17:** the STE80 structure rules (Pass 2).
 
 Both lists are compact tables with a short example. Pass 2 says what changes between **80%** and **Strict**. The full entries, with **Watch for**, **Problem**, **Before** and **After**, are in [references/ai-tells.md](references/ai-tells.md) and [references/ste80-rules.md](references/ste80-rules.md). *Weak alone* means: act only if other tells are near. The skill reports its edits by number, for example "§1, §8, S2", so you can look each one up.
 
@@ -194,14 +194,14 @@ Does this email sound like AI? Just tell me, don't rewrite it.
 | **F. Writing for the wrong reader** ||||
 | 26 | **Re-explaining what the reader knows** | A reply that walks through the whole diagnosis first | Agreed. I'll switch the job to UTC. |
 
-## Pass 2: the 16 STE80 rules
+## Pass 2: the 17 STE80 rules
 
 | # | Rule | 80% vs Strict |
 |---|---|---|
 | S1 | One main idea per sentence | 80% keeps the reason, condition or result in the same sentence |
 | S2 | Sentence length: 20 words (instructions), 25 (descriptions) | 80% allows descriptions up to about 35 words |
 | S3 | Condition first: "If X, do Y." | Same |
-| S4 | Do not drop words ("the", "a", "that") | 80% allows fragments in tables and headings |
+| S4 | Do not drop words ("the", "a", "that") | 80% allows fragments in tables, labels and label headings |
 | S5 | Lists for steps and complex content | Same |
 | S6 | Active voice | Same |
 | S7 | Simple tenses only | Same |
@@ -214,12 +214,13 @@ Does this email sound like AI? Just tell me, don't rewrite it.
 | S14 | Procedure apart from description, warnings first | Same |
 | S15 | Simple punctuation, no semicolons | Strict: also no contractions |
 | S16 | Point back clearly: name the thing when "this" could mean more than one | 80% allows one bare "this" per paragraph for the sentence right before. Strict: never |
+| S17 | A heading that states a point is one active main clause with one claim, no subordinate clause, about 15 words at most | Label headings that only name a topic stay fragments. Same in strict mode |
 
 More examples: [references/ste80-rules.md](references/ste80-rules.md). Full strict rules and a checklist: [references/strict-mode.md](references/strict-mode.md). More than 100 plain-word swaps: [references/word-swaps.md](references/word-swaps.md).
 
 ## Checker
 
-`scripts/ste_check.py` is a small Python linter with no dependencies. It flags many Pass 1 tells, such as not-X-but-Y, chatbot phrases, run-ups, fake depth, stacked hedges, vague authority and association, "-ing" riders, inflated claims, AI words, hyphen pairs and curly quotes. It also flags the measurable Pass 2 rules: sentence and paragraph length, semicolons, dashes, passive voice, perfect and progressive tenses, "-ing" forms, phrasal verbs and bare "this" or "Das" at the start of a sentence.
+`scripts/ste_check.py` is a small Python linter with no dependencies. It flags many Pass 1 tells, such as not-X-but-Y, chatbot phrases, run-ups, fake depth, stacked hedges, vague authority and association, "-ing" riders, inflated claims, AI words, hyphen pairs and curly quotes. It also flags the measurable Pass 2 rules: sentence and paragraph length, semicolons, dashes, passive voice, perfect and progressive tenses, "-ing" forms, phrasal verbs, bare "this" or "Das" at the start of a sentence, and long headings with a subordinate clause or a passive verb.
 
 With `--lang de` (or by default, when it detects German), it counts German words and abbreviations correctly and flags the German tells, Gedankenstrich density, English quotes, genitive chains, long compounds and passive with an actor.
 

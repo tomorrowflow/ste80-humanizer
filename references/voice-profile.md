@@ -14,6 +14,13 @@ Precedence, highest first:
 4. Pass 2 (structure)
 5. Pass 1 (tells)
 
+## How the skill applies a profile
+
+- **A habit in the profile is not a tell.** Keep the phrases, words, dashes and sentence length that the profile names, even where Pass 1 or Pass 2 says otherwise.
+- **Apply word, punctuation and address rules inside each paragraph.** Rules marked *rhetorical* (lists, the order of an argument) are suggestions: list them after the rewrite, do not apply them.
+- **Add nothing the profile forbids**, and never invent a habit the profile does not name.
+- Say which profile you used in your list of changes.
+
 ## What a profile holds
 
 Three kinds of rules. Only the first kind belongs to the writer in every text:
