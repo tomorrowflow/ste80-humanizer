@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.4.0
+
+- **Headings that state a point (new S17).** A slide title or a chapter heading in a decision paper, report or management text is one main clause: subject, active verb, one claim. It has no subordinate clause ("that", "whether", "because", "dass", "ob", "weil"), about 15 words or two lines at most, and the number when the text has one. It keeps the certainty and the limits of the text below it: "tests" stays open, "validates" announces a result. Label headings that only name a topic ("Installation", "Nächste Schritte") stay fragments (S4, §20).
+- **German.** `german.md` adds S17: one Hauptsatz with the verb in second position, no Nebensatz, no passive and no Nominalstil. Example: "Szenario 1 klärt mit begrenztem Einsatz, ob powergrids im Markt funktioniert" → "Szenario 1 testet powergrids mit kleinem Budget im Markt".
+- **Research.** `references/heading-research.md` lists the sources: consulting practice for action titles (Minto's Pyramid Principle, slideworks, think-cell), Alley's assertion-evidence model and the Microsoft Writing Style Guide. No source names the subordinate-clause rule directly. It follows from the 15-word limit and one message per slide.
+- `scripts/ste_check.py` flags a Markdown heading of five words or more that has a subordinate clause, a passive verb or more than 15 words (`heading`).
+- **Eval.** New case `humanize-german-headings`.
+
 ## 5.3.0
 
 - **Point back clearly (new S16).** A word that points back must point to one thing the reader finds at once. Keep "it" or "es" for the current subject. Name the thing ("this limit", "dieser Testlauf", or the noun again) when the reference crosses a paragraph, points past another noun or more than about five words, or sums up several sentences. A bare "this", "das" or "dies" for the sentence right before stays, one per paragraph at most and not at the start of a paragraph. Strict mode allows no bare "this".

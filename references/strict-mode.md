@@ -106,5 +106,6 @@ Go through this list before you return strict-mode text:
 - [ ] Modal verbs are only "can", "must" and "will".
 - [ ] Each thing has one name across the whole text.
 - [ ] No bare "this" or "that". Every pronoun points to one clear noun (S16).
+- [ ] Every heading that states a point is one active main clause with one claim and no subordinate clause (S17).
 - [ ] Warnings and cautions come before the step they protect.
 - [ ] Every fact, number and identifier from the source is still there, at the same strength.

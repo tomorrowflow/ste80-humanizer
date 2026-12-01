@@ -232,6 +232,13 @@ LONG_COMPOUND_DE = re.compile(r"\b[A-ZÄÖÜ][a-zäöüß]{20,}\b")
 DE_IMPERATIVE_RE = re.compile(r"^(?:(?:Wenn|Falls|Bevor|Nachdem|Sobald)\b[^,]*,\s*)?[A-ZÄÖÜ]\w*en\s+Sie\b")
 
 
+# S17: a heading of five words or more states a point. It is one active main clause.
+HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$")
+HEADING_SUB_EN = re.compile(r"\b(?:whether|because|so that|although|unless)\b", re.I)  # not "that"/"which": labels use them
+HEADING_SUB_DE = re.compile(r"\b(?:dass|ob|weil|wenn|falls|sodass|obwohl|indem)\b", re.I)
+HEADING_PASSIVE_DE = re.compile(r"\b(?:wird|werden|wurde|wurden)\b.*\b(?:\w{3,}t|ge\w+en)\s*[.!]?$", re.I)  # participle at the end
+
+
 @dataclass
 class Finding:
     line: int
@@ -378,6 +385,7 @@ def check_general(text: str, strict: bool, lang: str = "en") -> list[Finding]:
 
     if not strict:
         f.extend(check_rhythm(lines, raw_by_no, lang))
+    f.extend(check_headings(text, lang))
 
     if lang == "de":
         return drop_if_table(text, sorted(f + check_lines_de(lines, raw_by_no, strict), key=lambda x: (x.line, x.rule)))
@@ -425,6 +433,32 @@ def check_general(text: str, strict: bool, lang: str = "en") -> list[Finding]:
                 f.append(Finding(no, "word", f"'{word}' -> {alt}", line.strip()[:100]))
     f.sort(key=lambda x: (x.line, x.rule))
     return drop_if_table(text, f)
+
+
+def check_headings(text: str, lang: str) -> list[Finding]:
+    """S17: a statement heading is one active main clause, about 15 words at most. Labels (under five words) pass."""
+    f: list[Finding] = []
+    in_code = False
+    for no, raw in enumerate(text.splitlines(), 1):
+        if raw.lstrip().startswith(("```", "~~~")):
+            in_code = not in_code
+            continue
+        m = None if in_code else HEADING_RE.match(raw)
+        if not m:
+            continue
+        head = re.sub(r"`[^`]*`", "CODE", m.group(1))
+        n = count_words(head, lang)
+        if n < 5:
+            continue
+        sub = HEADING_SUB_DE if lang == "de" else HEADING_SUB_EN
+        if sub.search(head):
+            f.append(Finding(no, "heading", "subordinate clause in a heading: one main clause, reason in the text (S17)", head[:100]))
+        passive = HEADING_PASSIVE_DE.search(head) if lang == "de" else PASSIVE_RE.search(head)
+        if passive:
+            f.append(Finding(no, "heading", "passive heading: name who acts (S17)", head[:100]))
+        if n > 15:
+            f.append(Finding(no, "heading", f"{n}-word heading: one claim, about 15 words at most (S17)", head[:100]))
+    return f
 
 
 TABLE_OR_ATTACHMENT_RE = re.compile(

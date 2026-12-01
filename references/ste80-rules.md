@@ -4,7 +4,7 @@ More examples for Pass 2 of SKILL.md. Read this file when you rewrite a long tex
 
 These rules paraphrase and simplify ASD-STE100 Issue 9. They are not the official text.
 
-The long-form numbers here (1 to 24) are finer than the S-rules in SKILL.md. They map like this:
+The long-form numbers here (1 to 25) are finer than the S-rules in SKILL.md. They map like this:
 
 | SKILL.md | This file |
 |---|---|
@@ -24,6 +24,7 @@ The long-form numbers here (1 to 24) are finer than the S-rules in SKILL.md. The
 | S14 Procedure apart, warnings first | 20, 21 |
 | S15 Simple punctuation | 22, 23 |
 | S16 Point back clearly | 24 |
+| S17 Headings that state a point | 25 |
 
 ## A. Sentences
 
@@ -236,7 +237,43 @@ Expert English leaves about one sentence-initial "this" in three without a noun 
 **After:**
 > Run the migration, then restart the worker and clear the cache. The migration can take ten minutes.
 
-## G. What 80% mode relaxes
+## G. Headings
+
+### 25. Headings that state a point
+
+**Rule:** A heading that states a finding, a decision or a recommendation is one main clause. It has a subject, an active verb and one claim.
+
+Two kinds of heading exist, and they follow different rules:
+
+- **A label heading** names what a section holds: "Installation", "Costs", "Next steps". It helps the reader find a place. It can stay a fragment (rule 4). Use it in manuals, READMEs and specifications.
+- **A statement heading** gives the point of the section or slide: "Scenario 1 tests powergrids in the market with a small budget". Use it for slide titles and for chapters in decision papers, reports and management texts.
+
+A statement heading follows these rules:
+
+- **One main clause, active voice.** Name who acts. "The steering group sets the timeline", not "The timeline is set by the steering group".
+- **No subordinate clause.** No "that", "whether", "because", "if", "which" or "so that". If the reason matters, put it in the first sentence of the section.
+- **One claim.** About 15 words or two lines at most. If the claim does not fit, the slide or section carries two points: split it.
+- **Concrete.** Give the number when the text has one: "cuts costs by 20%", not "improves costs".
+- **No noun style.** "Validation of the market entry" is a label. Put the action in the verb (rule 9).
+- **Keep the text's certainty and limits.** A heading over an open test does not announce a result. "tests" or "checks" stays open, "validates" or "proves" sounds like a result.
+
+Two tests help. A reader could disagree with a statement heading, but not with a label. And the statement headings, read in a row, tell the whole story without the body text.
+
+**Before:**
+> Scenario 1 shows with a limited budget whether powergrids works in the market
+
+**After:**
+> Scenario 1 tests powergrids in the market with a small budget
+
+**Before (noun style, result announced):**
+> Validation of the market entry of powergrids
+
+**After:**
+> Scenario 1 tests the market entry of powergrids with a small budget
+
+`heading-research.md` lists the sources.
+
+## H. What 80% mode relaxes
 
 80% mode keeps the reader benefits and drops the parts that make normal prose sound odd:
 
