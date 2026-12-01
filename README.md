@@ -93,7 +93,7 @@ Put a voice profile at `~/.claude/voice/<lang>.md` (`de.md`, `en.md`). The skill
 [SKILL.md](SKILL.md) has two numbered lists:
 
 - **§1 to §26:** the AI tells (Pass 1).
-- **S1 to S15:** the STE80 structure rules (Pass 2).
+- **S1 to S16:** the STE80 structure rules (Pass 2).
 
 Both lists are compact tables with a short example. Pass 2 says what changes between **80%** and **Strict**. The full entries, with **Watch for**, **Problem**, **Before** and **After**, are in [references/ai-tells.md](references/ai-tells.md) and [references/ste80-rules.md](references/ste80-rules.md). *Weak alone* means: act only if other tells are near. The skill reports its edits by number, for example "§1, §8, S2", so you can look each one up.
 
@@ -168,7 +168,7 @@ Does this email sound like AI? Just tell me, don't rewrite it.
 | 4 | **Staged run-up** | Let's dive in. Here's what you need to know. | The API allows 100 requests per minute. |
 | 5 | **Arguing with no one** | To be clear, I'm not saying microservices are bad... | We split the billing service out first. |
 | **B. Rhythm by rule** ||||
-| 6 | **Forced triads** | fast, intuitive, and powerful | loads in under a second |
+| 6 | **Forced triads and pairs** | fast, intuitive, and powerful; decides whether to keep or correct each answer | loads in under a second; checks each answer |
 | 7 | **Repeated openings** (*weak alone*) | It reads... It checks... It starts... | It reads the config and checks the schema. |
 | 8 | **Dashes everywhere** | The migration — which took six weeks — is done. | The migration took six weeks and is done. |
 | 9 | **Stacked qualifiers** (*weak alone*) | could potentially possibly cause | can break |
@@ -190,11 +190,11 @@ Does this email sound like AI? Just tell me, don't rewrite it.
 | 22 | **Chatbot residue** | Great question! ... I hope this helps! | (cut the wrapper) |
 | 23 | **Knowledge-limit hedges** | While details are limited, it was likely created around 2015. | The sources do not say. |
 | 24 | **Heading repeated** | ## Security / Security is important. | (cut the line) |
-| 25 | **Writing about the document** | This function was added to replace the old approach... | This function looks up users in a hash map. |
+| 25 | **Writing about the document** | This function was added to replace the old approach...; For each row, the team decides... | This function looks up users in a hash map.; For each answer, the team decides... |
 | **F. Writing for the wrong reader** ||||
 | 26 | **Re-explaining what the reader knows** | A reply that walks through the whole diagnosis first | Agreed. I'll switch the job to UTC. |
 
-## Pass 2: the 15 STE80 rules
+## Pass 2: the 16 STE80 rules
 
 | # | Rule | 80% vs Strict |
 |---|---|---|
@@ -213,12 +213,13 @@ Does this email sound like AI? Just tell me, don't rewrite it.
 | S13 | One topic per paragraph, six sentences at most | Same |
 | S14 | Procedure apart from description, warnings first | Same |
 | S15 | Simple punctuation, no semicolons | Strict: also no contractions |
+| S16 | Point back clearly: name the thing when "this" could mean more than one | 80% allows one bare "this" per paragraph for the sentence right before. Strict: never |
 
 More examples: [references/ste80-rules.md](references/ste80-rules.md). Full strict rules and a checklist: [references/strict-mode.md](references/strict-mode.md). More than 100 plain-word swaps: [references/word-swaps.md](references/word-swaps.md).
 
 ## Checker
 
-`scripts/ste_check.py` is a small Python linter with no dependencies. It flags many Pass 1 tells, such as not-X-but-Y, chatbot phrases, run-ups, fake depth, stacked hedges, vague authority and association, "-ing" riders, inflated claims, AI words, hyphen pairs and curly quotes. It also flags the measurable Pass 2 rules: sentence and paragraph length, semicolons, dashes, passive voice, perfect and progressive tenses, "-ing" forms and phrasal verbs.
+`scripts/ste_check.py` is a small Python linter with no dependencies. It flags many Pass 1 tells, such as not-X-but-Y, chatbot phrases, run-ups, fake depth, stacked hedges, vague authority and association, "-ing" riders, inflated claims, AI words, hyphen pairs and curly quotes. It also flags the measurable Pass 2 rules: sentence and paragraph length, semicolons, dashes, passive voice, perfect and progressive tenses, "-ing" forms, phrasal verbs and bare "this" or "Das" at the start of a sentence.
 
 With `--lang de` (or by default, when it detects German), it counts German words and abbreviations correctly and flags the German tells, Gedankenstrich density, English quotes, genitive chains, long compounds and passive with an actor.
 

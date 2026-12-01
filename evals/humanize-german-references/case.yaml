@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: humanize-german-references
+expected_outcome: |
+  A German project update that names things instead of chaining bare "Das" and "Dies" sentences. No paragraph has two sentences that start with a bare "Das" or "Dies", and no paragraph starts with one. "Die lässt sich" becomes "Sie lässt sich" or names the Datei. The text does not swing to the other extreme: it does not repeat a noun where "sie" or "es" clearly fits, and it does not use synonyms for the Exportdatei. It keeps the 2 GB, the Speicherlimit, the Testlauf am Dienstag, the 40 Minuten, Mareike, the Freitag deadline and the "Sie" register.
