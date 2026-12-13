@@ -77,6 +77,8 @@ The skill detects the language of the text. For German, it reads [references/ger
 - It keeps subordinate clauses, Perfekt and Präteritum as written, separable verbs (einrichten, anlegen), modal particles (doch, mal, halt) in casual text, „…“ quotes and the Gedankenstrich used now and then.
 - It looks for German tells from German Wikipedia's [Anzeichen für KI-generierte Inhalte](https://de.wikipedia.org/wiki/Wikipedia:Anzeichen_f%C3%BCr_KI-generierte_Inhalte) and a [UZH study](https://aclanthology.org/2024.swisstext-1.9.pdf) of ChatGPT German: "nicht nur …, sondern auch", sentences that start with "Darüber hinaus" or "Zusätzlich", "spielt eine zentrale Rolle", "Ich hoffe, das hilft", calques like "macht Sinn".
 - It replaces English-only rules (phrasal verbs, noun stacks, hyphen pairs) with German ones: a short verb bracket, at most two genitives in a row, hyphens in long compounds.
+- It keeps the English terms that German teams use (Gate, Release, Deployment, Branch, Review, Backlog) and never translates them ("Gate" is not "Tor").
+- It keeps the register: professional text stays written German, with no added spoken forms ("kriegen", "klappt"), and it keeps "bitte", "danke" and Konjunktiv II requests.
 
 The research behind these rules, with sources, is in [references/german-research.md](references/german-research.md).
 
@@ -207,7 +209,7 @@ Does this email sound like AI? Just tell me, don't rewrite it.
 | S7 | Simple tenses only | Same |
 | S8 | Verbs, not nouns, no "-ing" chains | Strict: "check" and "test" are nouns |
 | S9 | Honest modals: can, must, will | 80% keeps "may" and "should" for real doubt |
-| S10 | Plain words, one meaning each, no phrasal verbs | 80% keeps natural words |
+| S10 | Plain words, one meaning each, no phrasal verbs, technical terms unchanged | 80% keeps natural words and the register |
 | S11 | One term per thing | Same |
 | S12 | No noun stacks over three words | Same |
 | S13 | One topic per paragraph, six sentences at most | Same |
@@ -236,7 +238,7 @@ It is a heuristic, not an AI detector and not a compliance checker.
 
 ## Tests
 
-`evals/` has five cases in the `claude plugin eval` format: a README rewrite, an explanation from scratch, a strict runbook, a casual LinkedIn post that does not mention STE and a German email. Run them with `claude plugin eval . --allow-tools Write,Edit,Bash`.
+`evals/` has nine cases in the `claude plugin eval` format: a README rewrite, an explanation from scratch, a strict runbook, a casual LinkedIn post that does not mention STE, and five German cases (a casual email, an abstract, slide headings, back-references, and a management mail with software terms and a formal register). Run them with `claude plugin eval . --allow-tools Write,Edit,Bash`.
 
 What we saw: when the prompt names ASD-STE100, the base model already gets the style mostly right. The skill made the difference in fidelity. In the LinkedIn rewrite, the run without the skill invented a quote and changed "40+ customers" to "40-odd". The run with the skill kept every fact. In the README rewrite, it kept "you may need to" and flagged a contradiction in the source. These are small tests, so treat them as a hint, not proof.
 

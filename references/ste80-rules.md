@@ -179,6 +179,8 @@ Be careful here. If the source is uncertain, keep the uncertainty. "This might f
 
 **Rule:** Technical names (product names, field names, tool names, domain terms) are allowed. Use the name the reader knows. If a term is long, write it in full once, then use one short form.
 
+Keep a term of the field in the form the team uses, also when the text is in another language. German software teams write "Gate", "Release", "Branch", "Review" and "Backlog" in German text. Do not translate them ("Tor", "Zweig") and do not swap them for a plain word. In STE, these are technical nouns and technical verbs (deploy, merge, commit), so the plain-word rule does not apply to them.
+
 ## D. Paragraphs and structure
 
 ### 18. One topic per paragraph
@@ -277,11 +279,12 @@ Two tests help. A reader could disagree with a statement heading, but not with a
 
 80% mode keeps the reader benefits and drops the parts that make normal prose sound odd:
 
-- **Vocabulary.** Use plain common words, but you do not need the official STE dictionary. Keep words like "need", "important", "however" if a swap would sound strange. Never swap a technical term for a vague one.
+- **Vocabulary.** Use plain common words, but you do not need the official STE dictionary. Keep words like "need", "important", "however" if a swap would sound strange. Never swap a technical term for a vague one, and never translate one (see section 17).
 - **Contractions.** Allowed in casual text (emails, chat answers). Not in documentation.
 - **"Check" and "test" as verbs.** Allowed when the meaning is clear.
 - **Length limits.** A small overrun is fine if the split would hurt meaning.
 - **Tone.** Warmth is allowed. A short greeting in an email or a "thanks" stays.
+- **Register.** Plain is not casual. Keep the register of the source: add no slang, spoken forms or contractions to professional text, and keep "please", "thanks" and conditional requests ("Could you", "I would suggest"). Direct means the point comes first, not that the tone gets harder.
 
 - **Sentence length.** Connected sentences of up to about 35 words, with the reason, condition or result in the same sentence.
 

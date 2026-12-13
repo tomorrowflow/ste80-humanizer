@@ -114,11 +114,11 @@ Shapes and punctuation used everywhere, whether the meaning needs them or not.
 ### §9. Stacked qualifiers
 
 **Watch for:** to be fair, it's also possible, could potentially, might arguably, in some cases it may, this is an inference
-**Problem:** Edit after edit adds qualifiers until every claim sounds unsure. Usually they repair an overstatement, not real doubt. Keep one qualifier when the source supports it. Keep scope statements, legal and safety notes and real corrections. A single "perhaps" or "tends to" is human, not a tell. *Weak alone.* See also S9.
+**Problem:** Edit after edit adds qualifiers until every claim sounds unsure. Usually they repair an overstatement, not real doubt. Keep one qualifier when the source supports it. Keep scope statements, legal and safety notes and real corrections. A single "perhaps" or "tends to" is human, not a tell. A polite conditional ("I would suggest", "Could you", German Konjunktiv II) is courtesy, not a qualifier: keep it. *Weak alone.* See also S9.
 **Before:**
 > This change could potentially possibly cause some issues in certain edge cases.
 **After:**
-> This change can break requests with empty headers.
+> This change can cause issues in some edge cases.
 
 ### §10. Hyphenated pairs everywhere
 
@@ -249,7 +249,7 @@ Remove these outright. Nothing here needs rewriting.
 ### §22. Chatbot residue
 
 **Watch for:** I hope this helps, Of course!, Certainly!, Great question!, You're absolutely right, Would you like..., Want me to...?, Should I continue?, let me know, here is a...
-**Problem:** A chatbot's greeting, praise, offer or sign-off stays in text that should stand alone. It is the most certain tell and the easiest to miss when it wraps real content. Remove the wrapper. Keep the content.
+**Problem:** A chatbot's greeting, praise, offer or sign-off stays in text that should stand alone. It is the most certain tell and the easiest to miss when it wraps real content. Remove the wrapper. Keep the content. Do not remove the courtesy of a real email: a greeting, "please", "thanks", a request to a colleague, or the sign-off.
 **Before:**
 > Great question! Here's an overview of how JWTs work. A JWT has three parts: a header, a payload and a signature. I hope this helps! Let me know if you'd like more detail.
 **After:**
