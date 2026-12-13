@@ -7,6 +7,8 @@ How to use this list:
 - **80% mode:** use the swap when it reads naturally. Keep the original word if the swap sounds odd or changes the meaning.
 - **Strict mode:** use the swap. If a word-for-word swap breaks the sentence, rebuild the sentence (STE rule 9.1).
 - Many words have more than one alternative. Pick by context.
+- **Never swap a technical term.** A word that names a thing or a step in the field is a technical noun or verb, not a general word: implement (code), execute (code), deploy, release, merge, commit, validate (in a pipeline), require (a requirement), provision. Keep it, also in German text.
+- **Keep the register.** A swap must not make professional text casual. If the plain word sounds spoken ("get" in a formal letter), keep the original or rebuild the sentence.
 
 ## Contents
 

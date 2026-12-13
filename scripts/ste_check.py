@@ -171,7 +171,7 @@ ORDINAL_DE_RE = re.compile(
 
 SWAPS_DE = {
     "utilisieren": "verwenden", "canceln": "absagen", "gecancelt": "abgesagt",
-    "generieren": "erzeugen", "zeitnah": "a date, or 'bald'", "nahtlos": "(delete)",
+    "generieren": "erzeugen (keep for code and reports)", "zeitnah": "a date, or 'bald'", "nahtlos": "(delete)",
     "maßgeschneidert": "(fact or delete)", "ganzheitlich": "(fact or delete)",
     "essenziell": "wichtig, nötig", "mehrwert": "say what it brings",
     "atemberaubend": "(delete)", "bahnbrechend": "(fact or delete)",
@@ -213,6 +213,7 @@ TELLS_DE = [
     (r"\b(?:dokument|vertrag|angebot|beschreibung|description|spezifikation|richtlinie|policy|tabelle|liste|bericht|studie|analyse|daten|zahlen|quelle|unterlage|sla|agb)\w*\s+(?:schweig\w*|verrät|verraten|verschweig\w*|erzählt|erzählen|bleib\w*\s+(?:vage|stumm|still))\b", "personified-doc", "document as a person: write 'regelt nicht', 'enthält keine Regelung zu' (§18)"),
     (r"\bbleib\w*\s+(?:[\wäöüß]+\s+){1,4}ohne\s+\w+", "personified-doc", "'X bleibt ohne Y': write 'für X fehlt Y' and name the thing (weak alone, §18)"),
     (r"\b(?:je|pro|für\s+jede[nrs]?|in\s+jede[rm])\s+(?:zeile|spalte|zelle|position|eintrag|feld|posten)\b", "structure-noun", "'je Zeile', 'pro Eintrag': name the thing, unless the reader has the table (§25)"),
+    (r"\b(?:qualitäts|freigabe|phasen|stufen|prüf|meilenstein|quality-?)tor(?:e|en|es|s)?\b|\b(?:pull|merge|zusammenführungs)-?anfrage\w*|\b(?:entwicklungs|feature|release|haupt|funktions)-?zweig\w*|\b(?:produkt|sprint|arbeits)rückstand\w*|\bcode-?überprüfung\w*", "translated-term", "translated software term: German teams write Gate, Pull Request, Branch, Backlog, Code Review. Keep the term the team uses (S10)"),
     (r"\b(?:ein(?:e[mnr]?)?\s+(?:viertel|drittel|fünftel|zehntel|großteil|grossteil)|die\s+hälfte|der\s+(?:groß|gross)teil)\s+(?:der|des)\s+(?:liste|tabelle|punkte|positionen|einträge|zeilen)\b", "structure-noun", "share of a list: give the count and name the things (§25)"),
 ]
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.5.0
+
+- **Technical terms stay as the team writes them.** The skill no longer translates or swaps terms of the field. German software teams write "Gate", "Quality Gate", "Release", "Deployment", "Branch", "Pull Request", "Review" and "Backlog" in German text, and a rewrite to "Tor", "Zweig" or "Rückstand" changes the meaning. SKILL.md adds terms to the "Never touch" list and to S10. `german.md` adds the section "Technical terms stay English" with a list of examples. Its S10 rule no longer swaps "Meeting" for "Sitzung" or "generieren" for "erzeugen", and its "Implementieren" example keeps "Dokumentation". `word-swaps.md` and `ste80-rules.md` say that technical nouns and verbs (implement, deploy, merge, commit, validate) are not general words.
+- **Plain, not colloquial.** A plain word is the short, exact word of the same register. The skill adds no slang, spoken forms or contractions to professional text ("kriegen", "klappt", "gibt's"). It keeps courtesy: "bitte", "danke", a greeting and a conditional request ("Könnten Sie", "I would suggest") are not hedges (§9) and not chatbot residue (§22). `german.md` adds the section "Register: plain, not colloquial". SKILL.md replaces the curt example "We broke the build on Friday. Sorry." with the rule "Lead with the point, but never turn a request into a command."
+- **Fix.** The §9 example in `ai-tells.md` invented a fact ("requests with empty headers"). The new "After" keeps the source's content.
+- `scripts/ste_check.py` flags German translations of software terms (`translated-term`): Qualitätstor, Pull-Anfrage, Feature-Zweig, Produktrückstand, Codeüberprüfung.
+- **Eval.** New case `humanize-german-terms-register`.
+
 ## 5.4.0
 
 - **Headings that state a point (new S17).** A slide title or a chapter heading in a decision paper, report or management text is one main clause: subject, active verb, one claim. It has no subordinate clause ("that", "whether", "because", "dass", "ob", "weil"), about 15 words or two lines at most, and the number when the text has one. It keeps the certainty and the limits of the text below it: "tests" stays open, "validates" announces a result. Label headings that only name a topic ("Installation", "Nächste Schritte") stay fragments (S4, §20).
